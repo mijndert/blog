@@ -1,4 +1,13 @@
-<div class="hero">
-  <h1 class="hero-title">{{ site.subtitle | safe }}</h1>
-  <p class="hero-sub">{{ site.description | safe }}</p>
-</div>
+<header>
+  <a href="/">{{ site.title }}</a>
+  {%- if page.url == "/" %}
+  <h1>{{ site.subtitle }}</h1>
+  {%- else %}
+  <p>{{ site.subtitle }}</p>
+  {%- endif %}
+  <nav aria-label="Pages">
+    {%- for link in nav %}
+    <a href="{{ link.url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.text }} <span>{{ link.description }}</span></a>
+    {%- endfor %}
+  </nav>
+</header>

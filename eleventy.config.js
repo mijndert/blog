@@ -1,6 +1,5 @@
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import embeds from "eleventy-plugin-embed-everything";
-import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img"
 import { createHash } from "crypto";
 import { readFileSync, mkdirSync, existsSync, readdirSync } from "fs";
@@ -76,6 +75,15 @@ export default async function(eleventyConfig) {
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
   });
 
+  // Compact date for the left column of feed rows ("Oct 25, 2026")
+  eleventyConfig.addFilter("shortDate", dateObj => {
+    return new Date(dateObj).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+  });
+
   // ISO date filter for structured data and OG tags
   eleventyConfig.addFilter("isoDate", dateObj => {
     return new Date(dateObj).toISOString();
@@ -85,6 +93,16 @@ export default async function(eleventyConfig) {
 	eleventyConfig.addCollection("posts", (collectionApi) => {
 		return collectionApi.getFilteredByGlob(["src/posts/*.md", "src/weeknotes/*.md"])
 	});
+
+  // Short notes: a thought, maybe a link, no title
+  eleventyConfig.addCollection("notes", (collectionApi) => {
+    return collectionApi.getFilteredByGlob("src/notes/*.md")
+  });
+
+  // Everything in one dated stream for the homepage and the main feed
+  eleventyConfig.addCollection("stream", (collectionApi) => {
+    return collectionApi.getFilteredByGlob(["src/posts/*.md", "src/weeknotes/*.md", "src/notes/*.md"])
+  });
 
   // Create a week notes collection
   eleventyConfig.addCollection("weeknotes", (collectionApi) => {
@@ -96,17 +114,6 @@ export default async function(eleventyConfig) {
     return collectionApi.getFilteredByGlob("src/posts/*.md")
   });
 
-	// Create a tags collection
-	eleventyConfig.addCollection("tagsList", function(collectionApi) {
-    let tagsSet = new Set();
-    collectionApi.getAll().forEach(item => {
-      if ("tags" in item.data) {
-        let tags = item.data.tags;
-        tags.filter(tag => tag !== "page").forEach(tag => tagsSet.add(tag));
-      }
-    });
-    return [...tagsSet].sort();
-  });
 	eleventyConfig.addFilter("filterByTag", (posts, tag) => {
 		return posts.filter(post => post.data.tags && post.data.tags.includes(tag));
 	});
@@ -126,96 +133,18 @@ export default async function(eleventyConfig) {
       .map(p => p.post);
   });
 
-  // Stats helpers
-
-  // Count the prose words in a single post (strips frontmatter, code, HTML
-  // and markdown syntax so every word stat on the stats page agrees).
-  const WORDS_PER_MINUTE = 200;
-  function postWords(post) {
-    const raw = readFileSync(post.inputPath, "utf-8");
-    const text = raw
-      .replace(/^---[\s\S]*?---/, "")        // frontmatter
-      .replace(/```[\s\S]*?```/g, " ")        // fenced code blocks
-      .replace(/`[^`]*`/g, " ")               // inline code
-      .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")  // images
-      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // links -> keep link text
-      .replace(/<[^>]*>/g, " ")               // HTML tags
-      .replace(/[#>*_~`-]/g, " ");            // markdown syntax markers
-    return text.split(/\s+/).filter(Boolean).length;
-  }
-
-  eleventyConfig.addFilter("postsPerYear", (collection) => {
-    const counts = {};
-    for (const post of collection) {
-      const year = post.date.getFullYear();
-      counts[year] = (counts[year] || 0) + 1;
-    }
-    return Object.entries(counts).sort((a, b) => b[0] - a[0]);
-  });
-
-  eleventyConfig.addFilter("topTags", (tagsList, collection) => {
-    return tagsList
-      .map(tag => ({
-        tag,
-        count: collection.filter(p => p.data.tags && p.data.tags.includes(tag)).length
-      }))
-      .sort((a, b) => b.count - a.count);
-  });
-
-  eleventyConfig.addFilter("totalWords", (collection) => {
-    const total = collection.reduce((sum, post) => sum + postWords(post), 0);
-    return Math.round(total / 1000);
-  });
-
-  // Average words per post, rounded to the nearest whole word.
-  eleventyConfig.addFilter("avgWords", (collection) => {
-    if (!collection.length) return 0;
-    const total = collection.reduce((sum, post) => sum + postWords(post), 0);
-    return Math.round(total / collection.length);
-  });
-
-  // Total reading time across a collection, formatted as a friendly string
-  // ("2.6h" for long collections, "12 min" for short ones).
-  eleventyConfig.addFilter("readingTime", (collection) => {
-    const total = collection.reduce((sum, post) => sum + postWords(post), 0);
-    const minutes = total / WORDS_PER_MINUTE;
-    if (minutes >= 60) return `${(minutes / 60).toFixed(1)} hours`;
-    return `${Math.round(minutes)} min`;
-  });
-
-  // The longest or shortest post by word count: { title, words }.
-  eleventyConfig.addFilter("extremePost", (collection, which) => {
-    if (!collection.length) return null;
-    const ranked = collection
-      .map(post => ({ title: post.data.title, words: postWords(post) }))
-      .sort((a, b) => a.words - b.words);
-    return which === "longest" ? ranked[ranked.length - 1] : ranked[0];
-  });
-
-  // Posts grouped by weekday, ordered Monday -> Sunday with counts.
-  eleventyConfig.addFilter("postsByWeekday", (collection) => {
-    const names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-    const counts = new Array(7).fill(0);
-    for (const post of collection) counts[post.date.getDay()]++;
-    const order = [1, 2, 3, 4, 5, 6, 0]; // Mon first, Sun last
-    return order.map(i => ({ day: names[i], count: counts[i] }));
-  });
-
   // Watch non-template files
   eleventyConfig.addWatchTarget("./src/_data");
 
   // Embeds plugin
   eleventyConfig.addPlugin(embeds);
 
-  // Syntax highlighting
-  eleventyConfig.addPlugin(syntaxHighlight);
-
   // RSS feed for all posts
   eleventyConfig.addPlugin(feedPlugin, {
 		type: "atom",
 		outputPath: "/feed.xml",
 		collection: {
-			name: "posts"
+			name: "stream"
 		},
 		metadata: {
 			language: "en",
@@ -240,6 +169,25 @@ export default async function(eleventyConfig) {
       language: "en",
       title: "Mijndert - Week Notes",
       subtitle: "Weekly notes and updates",
+      base: "https://mijndertstuij.nl",
+      author: {
+        name: "Mijndert Stuij",
+        email: "mijndert@mijndertstuij.nl",
+      }
+    }
+  });
+
+  // RSS feed for notes
+  eleventyConfig.addPlugin(feedPlugin, {
+    type: "atom",
+    outputPath: "/notes-feed.xml",
+    collection: {
+      name: "notes"
+    },
+    metadata: {
+      language: "en",
+      title: "Mijndert Stuij - Notes",
+      subtitle: "Short thoughts and links",
       base: "https://mijndertstuij.nl",
       author: {
         name: "Mijndert Stuij",
@@ -308,7 +256,6 @@ export default async function(eleventyConfig) {
   // Copy assets
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/favicon/");
-  eleventyConfig.addPassthroughCopy("src/scripts");
   eleventyConfig.addPassthroughCopy({ 'src/CNAME': '/CNAME' });
   eleventyConfig.addPassthroughCopy({ 'src/llms.txt': '/llms.txt' });
 

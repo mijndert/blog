@@ -1,9 +1,9 @@
 {% extends "layouts/base.html" %}
 {% block content %}
-<h1 class="page-title">{{ title }}</h1>
-<p class="page-meta">{{ page.date | postDate }}</p>
-<div class="page-content">
+<article>
+<h1>{{ title }}</h1>
+<p><time datetime="{{ page.date | dateToRfc3339 }}">{{ page.date | postDate }}</time></p>
 {{ content | safe }}
-</div>
+</article>
 {% include "partials/related-posts.html" %}
 {% endblock %}

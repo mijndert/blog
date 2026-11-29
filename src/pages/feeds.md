@@ -5,6 +5,7 @@ summary: Subscribe to RSS feeds for blog posts, week notes, or all content from 
 permalink: /feeds/
 ---
 
-- [All posts](/feed.xml) - All posts including blog posts and week notes.
+- [Everything](/feed.xml) - Blog posts, week notes and notes.
 - [Blog posts](/posts-feed.xml) - If you don't want to see week notes.
 - [Week notes](/weeknotes-feed.xml) - Only week notes.
+- [Notes](/notes-feed.xml) - Only notes.

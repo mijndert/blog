@@ -1,0 +1,9 @@
+---
+title: Notes
+layout: layouts/feed.html
+summary: Short thoughts and links, in between the longer posts.
+permalink: /notes/
+---
+
+{% set feedItems = collections.notes | reverse %}
+{% include "partials/feed.html" %}
