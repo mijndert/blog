@@ -5,11 +5,6 @@
     "url": "/about/"
   },
   {
-    "text": "Now",
-    "description": "What I'm doing",
-    "url": "/now/"
-  },
-  {
     "text": "Projects",
     "description": "Things I made",
     "url": "/projects/"
