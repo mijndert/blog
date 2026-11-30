@@ -6,6 +6,7 @@ summary: A lead platform engineer writing about cloud infrastructure, DevOps, ru
 
 {% set feedItems = collections.stream | reverse %}
 {% set feedLimit = 25 %}
+{% set feedMonths = collections.stream | monthCounts %}
 {% include "partials/feed.html" %}
 
 <p class="muted">Older entries are under <a href="/notes/">Notes</a>, <a href="/blog/">Blog</a> and <a href="/weeknotes/">Weeknotes</a>.</p>

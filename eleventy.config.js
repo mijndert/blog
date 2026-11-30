@@ -84,6 +84,53 @@ export default async function(eleventyConfig) {
     });
   });
 
+  // Month helpers for the feed's month headings. They use local date parts, like the filters above.
+  const monthKey = dateObj => {
+    const date = new Date(dateObj);
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+  };
+
+  eleventyConfig.addFilter("monthKey", monthKey);
+
+  // "November 2026"
+  eleventyConfig.addFilter("monthName", dateObj => {
+    return new Date(dateObj).toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+  });
+
+  // Number of entries per month in a collection, keyed by monthKey ("2026-11")
+  eleventyConfig.addFilter("monthCounts", collection => {
+    const counts = {};
+    for (const item of collection) {
+      const key = monthKey(item.date);
+      counts[key] = (counts[key] || 0) + 1;
+    }
+    return counts;
+  });
+
+  // The last twelve months up to the month of the build, for the bar chart in the tabs.
+  // Each bar's height is a percentage of the busiest month.
+  eleventyConfig.addFilter("pulse", collection => {
+    const counts = {};
+    for (const item of collection) {
+      const key = monthKey(item.date);
+      counts[key] = (counts[key] || 0) + 1;
+    }
+    const now = new Date();
+    const months = [];
+    for (let back = 11; back >= 0; back--) {
+      const date = new Date(now.getFullYear(), now.getMonth() - back, 1);
+      months.push({
+        label: date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' }),
+        count: counts[monthKey(date)] || 0
+      });
+    }
+    const max = Math.max(1, ...months.map(m => m.count));
+    return {
+      total: months.reduce((sum, m) => sum + m.count, 0),
+      months: months.map(m => ({ ...m, height: Math.round(m.count / max * 100) }))
+    };
+  });
+
   // ISO date filter for structured data and OG tags
   eleventyConfig.addFilter("isoDate", dateObj => {
     return new Date(dateObj).toISOString();

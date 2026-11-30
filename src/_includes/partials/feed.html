@@ -1,6 +1,11 @@
-{#- Renders feedItems (newest first) as rows. Set feedLimit to cap the list. -#}
+{#- Renders feedItems (newest first) as rows. Set feedLimit to cap the list.
+    Set feedMonths to a monthCounts object to put a heading above the first entry of each month. -#}
 {%- for item in feedItems %}
 {%- if not feedLimit or loop.index0 < feedLimit %}
+{%- set month = item.date | monthKey %}
+{%- if feedMonths and (loop.first or month != (feedItems[loop.index0 - 1].date | monthKey)) %}
+<h2 class="month">{{ item.date | monthName }} <span>{{ feedMonths[month] }}</span></h2>
+{%- endif %}
 {%- if 'src/notes/' in item.inputPath %}
 <article class="row note">
   <small><a href="{{ item.url }}"><time datetime="{{ item.date | dateToRfc3339 }}">{{ item.date | shortDate }}</time></a></small>
