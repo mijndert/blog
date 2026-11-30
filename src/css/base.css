@@ -15,6 +15,7 @@ body {
 a { color: #1a1a1a; text-decoration-color: #c9c9c4; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover, p a, li a { text-decoration-color: #1f5aff; }
 ::selection { background: #1f5aff; color: #fff; }
+p, li { text-wrap: pretty; }
 
 /* Header: name, tagline and the strip of pages */
 
@@ -46,10 +47,10 @@ header nav span { display: block; font-size: 0.8rem; font-weight: 400; color: #7
 
 .row { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; padding: 1.5rem 0; border-bottom: 1px solid #e4e4e0; }
 .row small { display: flex; flex: 0 0 6.5rem; flex-direction: column; padding-top: 0.15rem; font-size: 0.8rem; color: #1f5aff; font-variant-numeric: tabular-nums; }
-.row small a { text-decoration: none; }
+.row small a { color: inherit; text-decoration: none; }
 .row time { color: #70706b; }
 .row div { flex: 1 1 18rem; min-width: 0; }
-.row h2 { margin: 0; font-size: 1.1rem; letter-spacing: 0; }
+.row h2 { margin: 0; font-size: 1.1rem; letter-spacing: 0; text-wrap: balance; }
 .row h2 a { text-decoration: none; }
 .row p { margin: 0; color: #70706b; }
 .note p { font-size: 1.1rem; line-height: 1.5; color: #1a1a1a; }
@@ -63,6 +64,10 @@ article h1 + p { margin: 0 0 2rem; font-size: 0.85rem; color: #70706b; }
 h2 { margin: 2.5rem 0 0.5rem; font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
 h3 { margin: 2rem 0 0.5rem; font-size: 1rem; font-weight: 600; }
 
+/* Links in running text that leave the site get an arrow */
+main p a[href^="http"]:not([href^="https://mijndertstuij.nl"]):not(:has(img))::after,
+main li a[href^="http"]:not([href^="https://mijndertstuij.nl"]):not(:has(img))::after { content: "\00a0↗"; font-size: 0.8em; }
+
 img, iframe { max-width: 100%; }
 img { height: auto; }
 hr { margin: 2.5rem 0; border: 0; border-top: 1px solid #e4e4e0; }
@@ -70,9 +75,13 @@ hr { margin: 2.5rem 0; border: 0; border-top: 1px solid #e4e4e0; }
 code { font: 0.85em ui-monospace, Menlo, Consolas, monospace; }
 pre { padding: 1rem; background: #f1f1ee; font-size: 0.8rem; line-height: 1.6; overflow-x: auto; }
 pre code { font-size: 1em; }
+:not(pre) > code { padding: 0.1em 0.3em; background: #f1f1ee; }
 
 blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 1px solid #1a1a1a; color: #70706b; }
 aside { margin: 1.5rem 0; padding: 0.75rem 1rem; border-left: 2px solid #1f5aff; background: #f1f1ee; }
+aside > :first-child { margin-top: 0; }
+aside > :last-child { margin-bottom: 0; }
+aside code { background: #e4e4e0; }
 
 table { display: block; max-width: 100%; border-collapse: collapse; font-size: 0.9rem; overflow-x: auto; }
 th, td { padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid #e4e4e0; text-align: left; }
@@ -98,6 +107,7 @@ footer a { color: #70706b; }
   .tabs a[aria-current], aside { border-color: #7aa0ff; }
   header nav, .tabs, .row, hr, th, td { border-color: #2e2e2c; }
   blockquote { border-color: #ececea; }
-  pre, aside { background: #1f1f1e; }
+  pre, aside, :not(pre) > code { background: #1f1f1e; }
+  aside code { background: #2e2e2c; }
   ::selection { background: #7aa0ff; color: #161615; }
 }

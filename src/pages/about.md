@@ -5,24 +5,20 @@ summary: Platform engineer, indie app maker and runner from Zevenbergen. I like 
 permalink: /about/
 ---
 
-<!-- TODO: add a photo here -->
+Hi, I'm Mijndert. I build cloud infrastructure for a living at [Otrium](https://www.otrium.com) and useful software in my spare time. 
 
-Hi, I'm Mijndert. I build cloud infrastructure for a living and small, useful software for fun. I live in Zevenbergen, in the west of Noord-Brabant, with my wife and our corgi, Sam.
-
-One of my goals for 2026 was to consume less and create more. This page is mostly the evidence: the apps and tools I've made, what I believe about software, and what I get up to away from a keyboard.
+One of my goals for 2026 was to consume less and create more. This page tries to highlight just that: the apps and tools I've made, what I believe about software, and what I get up to while away from the keyboard.
 
 ## Things I make
 
-Most of these started because I wanted the thing to exist for myself. Where it made sense, I open-sourced it or made it free.
+Most of these started because I wanted the thing to exist for myself. All of these things are free, some even open source.
 
 {% set projectItems = projects %}
 {% include 'partials/projects-list.html' %}
 
-<!-- TODO: refine text -->
-
 ## What I care about
 
-I like tools I can own. That means open source where possible, privacy by default, and self-hosting for learning. This site is built with Eleventy and served from an OpenBSD box, and a Synology at home runs Jellyfin, Forgejo and my own Grafana monitoring. RSS is how I follow the web, which is why so many of my side projects end up being about feeds.
+I like tools I can own. That means open source where possible, privacy by default, and self-hosting for learning new skills. This website is built with Eleventy and hosted on Cloudflare Pages. RSS is how I follow the news and what my friends are up to, which is why so many of my side projects end up being about feeds.
 
 I also think a useful tool shouldn't sit behind a paywall. When CalAction started getting real use, I removed the Pro upgrade and made the whole app free.
 
@@ -30,7 +26,7 @@ At work and at home I stick to one rule: if it's not in code, it might as well n
 
 ## Away from the keyboard
 
-I run three times a week, mostly to clear my head. I'm not a marathoner (yet?), but I've come to rely on the routine. When the roads are icy, I swap the run for the rowing machine or some heavy weights.
+I run three times a week, mostly to clear my head. I'm not a marathoner (yet?), but I've come to rely on the routine for my mental and physical health. When the roads are icy, I swap the run for the rowing machine or some heavy weights.
 
 The rest of my free time goes to family, books and games. I play mostly single-player video games these days, spread across a Steam Deck, a Switch 2 and an Xbox Series X, and I have a weakness for incremental games I end up completing to 100%. Board games are for evenings with friends and family. I follow Formula 1, I'm slowly learning to cook properly on a Big Green Egg, and I carry a Sony RX100 IV around as much as I can to capture life.
 

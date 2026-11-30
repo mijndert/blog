@@ -1,6 +1,6 @@
 {%- for project in projectItems %}
 <article class="row">
-  <small>{{ project.linkText }}</small>
+  <small><a href="{{ project.linkUrl }}">{{ project.linkText }}</a></small>
   <div>
     <h2><a href="{{ project.linkUrl }}">{{ project.name }}</a></h2>
     <p>{{ project.description }}</p>
