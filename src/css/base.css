@@ -21,13 +21,13 @@ p, li { text-wrap: pretty; }
 
 header > a { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.03em; text-decoration: none; }
 header > a::after { content: "."; color: #1f5aff; }
-header p, header h1 { margin: 0 0 2rem; font-size: 1rem; font-weight: 400; line-height: 1.6; letter-spacing: 0; color: #70706b; }
+header p, header h1 { margin: 0 0 2rem; font-size: 1rem; font-weight: 400; line-height: 1.6; letter-spacing: 0; color: #70706b; text-wrap: pretty; }
 
 header nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 2.5rem;
+  gap: 2.5rem;
   padding: 0.9rem 0;
+  white-space: nowrap;
   border-top: 1px solid #e4e4e0;
   border-bottom: 1px solid #e4e4e0;
 }
@@ -92,6 +92,14 @@ th, td { padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid #e4e4e0; tex
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin-top: 4rem; font-size: 0.85rem; color: #70706b; }
 footer a { color: #70706b; }
+
+/* Phones: less air above the name, and the strip of pages stays on one line.
+   Four links need about 26rem, so below that Uses drops out (it is still under Explore). */
+
+@media (max-width: 27rem) {
+  body { padding-top: 2rem; }
+  header nav a[href="/uses/"] { display: none; }
+}
 
 /* Dark mode: follows the device setting. Same rules, five colours swapped:
    #161615 page   #ececea text   #9a9a94 grey text   #2e2e2c hairlines   #7aa0ff blue accent */
