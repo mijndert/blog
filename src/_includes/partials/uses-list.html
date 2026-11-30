@@ -1,0 +1,13 @@
+{#- Renders src/_data/uses.json. Per item: name (required), url, detail (specs, shown in brackets) and why (shown on a second line). Empty fields are skipped. -#}
+{%- for section in uses %}
+<h2>{{ section.title }}</h2>
+<ul>
+{%- for item in section.items %}
+  <li>
+    {%- if item.url %}<a href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}
+    {%- if item.detail %} ({{ item.detail }}){% endif %}
+    {%- if item.why %}<br><span class="muted">{{ item.why }}</span>{% endif -%}
+  </li>
+{%- endfor %}
+</ul>
+{%- endfor %}

@@ -1,0 +1,215 @@
+[
+  {
+    "title": "Hardware",
+    "items": [
+      {
+        "name": "MacBook Pro",
+        "url": "https://www.apple.com/macbook-pro/",
+        "detail": "M2 Pro, 16GB",
+        "why": "Work provided laptop."
+      },
+      {
+        "name": "MacBook Air",
+        "url": "https://www.apple.com/macbook-air/",
+        "detail": "M4, 24GB",
+        "why": "Personal use laptop."
+      },
+      {
+        "name": "Dell U4025QW",
+        "url": "https://www.dell.com/en-us/shop/dell-ultrasharp-40-curved-thunderbolt-hub-monitor-u4025qw/apd/210-bmdp/monitors-monitor-accessories",
+        "detail": "",
+        "why": "I really like having a single display and this ultrawide is perfect for that."
+      },
+      {
+        "name": "ACT AC8340",
+        "url": "https://www.act-connectivity.com/ac8340.html",
+        "detail": "monitor arm",
+        "why": "Saves a lot of desk space."
+      },
+      {
+        "name": "iPhone 17 Pro",
+        "url": "",
+        "detail": "",
+        "why": "Daily driver smartphone. The best one yet."
+      },
+      {
+        "name": "Logitech Streamcam",
+        "url": "https://www.logitech.com/en-us/shop/p/streamcam",
+        "detail": "",
+        "why": "As a remote worker I need a good webcam for video calls."
+      },
+      {
+        "name": "Logitech MX Ergo",
+        "url": "https://www.logitech.com/en-us/shop/p/mx-ergo-wireless-trackball-mouse",
+        "detail": "",
+        "why": "Because of RSI I can't use a normal mouse anymore."
+      },
+      {
+        "name": "Magic Keyboard",
+        "url": "",
+        "detail": "",
+        "why": "Can't live without this keyboard because of Touch ID."
+      },
+      {
+        "name": "AirPods 3",
+        "url": "",
+        "detail": "",
+        "why": "Fit in my ears very well. Used for music and meetings every single day."
+      }
+    ]
+  },
+  {
+    "title": "Software",
+    "items": [
+      {
+        "name": "Apple Notes, Calendar, Mail, Reminders",
+        "url": "",
+        "detail": "",
+        "why": "The defaults are fine for my use case."
+      },
+      {
+        "name": "Firefox",
+        "url": "https://www.firefox.com/",
+        "detail": "non-work",
+        "why": "I prefer to use non-Chromium browsers."
+      },
+      {
+        "name": "Chrome",
+        "url": "https://www.google.com/chrome/",
+        "detail": "work",
+        "why": "Integrates nicely with Google Workspace which I need for work."
+      },
+      {
+        "name": "VS Code",
+        "url": "https://code.visualstudio.com/",
+        "detail": "",
+        "why": "Secondary code editor for when I need to use a certain extension or language that I haven't setup in Helix."
+      },
+      {
+        "name": "Helix",
+        "url": "https://helix-editor.com/",
+        "detail": "",
+        "why": "Use this primarily for coding and quick edits."
+      },
+      {
+        "name": "Ghostty",
+        "url": "https://ghostty.org/",
+        "detail": "",
+        "why": "Really good defaults on this terminal emulator."
+      },
+      {
+        "name": "NetNewsWire",
+        "url": "https://netnewswire.com/",
+        "detail": "",
+        "why": "RSS feeds are awesome to follow news and what my friends are up to."
+      },
+      {
+        "name": "1Password",
+        "url": "https://1password.com/",
+        "detail": "",
+        "why": "Password manager with this best UI and UX."
+      },
+      {
+        "name": "Rectangle",
+        "url": "https://rectangleapp.com/",
+        "detail": "",
+        "why": "Having a tiling window manager is great when paired with my Dell ultrawide display."
+      },
+      {
+        "name": "Scroll Reverser",
+        "url": "https://pilotmoon.com/scrollreverser/",
+        "detail": "",
+        "why": "When I use my trackball I don't want to use 'natural' scrolling."
+      },
+      {
+        "name": "OpenTofu",
+        "url": "https://opentofu.org/",
+        "detail": "",
+        "why": "If it's not in code, it doesn't exist."
+      },
+      {
+        "name": "Orbstack",
+        "url": "https://orbstack.dev/",
+        "detail": "",
+        "why": "For running Docker containers and the occasional VM."
+      },
+      {
+        "name": "Tailscale",
+        "url": "https://tailscale.com/",
+        "detail": "",
+        "why": "For connecting to my home network using an Apple TV as the exit node."
+      },
+      {
+        "name": "Spotify",
+        "url": "https://www.spotify.com/",
+        "detail": "",
+        "why": "On the family plan. I use it all day after day. Great value."
+      },
+      {
+        "name": "Calibre",
+        "url": "https://calibre-ebook.com/",
+        "detail": "",
+        "why": "For managing my e-book collection and syncing to the Kobo."
+      },
+      {
+        "name": "Obsidian",
+        "url": "https://obsidian.md/",
+        "detail": "",
+        "why": "Still trying to make this work for myself."
+      }
+    ]
+  },
+  {
+    "title": "Other",
+    "items": [
+      {
+        "name": "Synology DS723+",
+        "url": "https://www.synology.com/en-global/products/DS723+",
+        "detail": "2x8TB / 500 GB NVMe / 32GB RAM",
+        "why": "Hosts my homelab and stores my important data."
+      },
+      {
+        "name": "Kobo Aura h2O Edition 2",
+        "url": "",
+        "detail": "",
+        "why": "Still rocking this old e-reader. Definitly don't need a new one."
+      },
+      {
+        "name": "Garmin Forerunner 570",
+        "url": "https://www.garmin.com/en-US/p/1464001/",
+        "detail": "",
+        "why": "For running and other sports."
+      },
+      {
+        "name": "Garmin Cirqa",
+        "url": "https://www.garmin.com/en-US/p/1989182/",
+        "detail": "",
+        "why": "For daily use and sleep tracking."
+      },
+      {
+        "name": "Steam Deck OLED",
+        "url": "https://www.steamdeck.com/",
+        "detail": "1TB",
+        "why": "This console plays indie games like a champ."
+      },
+      {
+        "name": "Nintendo Switch 2",
+        "url": "https://www.nintendo.com/us/gaming-systems/switch-2/",
+        "detail": "",
+        "why": "My primary console. I love Nintendo."
+      },
+      {
+        "name": "Xbox Series X",
+        "url": "https://www.xbox.com/en-US/consoles/xbox-series-x",
+        "detail": "",
+        "why": "Mostly a DVD player for my daughter."
+      },
+      {
+        "name": "Sony RX100 IV",
+        "url": "",
+        "detail": "",
+        "why": "Takes better photos than an iPhone. Fight me."
+      }
+    ]
+  }
+]
