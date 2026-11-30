@@ -1,18 +1,22 @@
 [
   {
-    "text": "Mijndert Stuij",
-    "url": "/"
-  },
-  {
-    "text": "Blog",
-    "url": "/blog/"
-  },
-  {
     "text": "About",
+    "description": "Who I am",
     "url": "/about/"
   },
   {
+    "text": "Projects",
+    "description": "Things I made",
+    "url": "/projects/"
+  },
+  {
+    "text": "Uses",
+    "description": "My setup",
+    "url": "/uses/"
+  },
+  {
     "text": "Explore",
+    "description": "All pages",
     "url": "/explore/"
   }
 ]

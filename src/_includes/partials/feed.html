@@ -1,0 +1,21 @@
+{#- Renders feedItems (newest first) as rows. Set feedLimit to cap the list. -#}
+{%- for item in feedItems %}
+{%- if not feedLimit or loop.index0 < feedLimit %}
+{%- if 'src/notes/' in item.inputPath %}
+<article class="row note">
+  <small><a href="{{ item.url }}"><time datetime="{{ item.date | dateToRfc3339 }}">{{ item.date | shortDate }}</time></a></small>
+  <div>{{ item.content | safe }}</div>
+</article>
+{%- else %}
+<article class="row">
+  <small><time datetime="{{ item.date | dateToRfc3339 }}">{{ item.date | shortDate }}</time> {% if 'src/weeknotes/' in item.inputPath %}Weeknote{% else %}Post{% endif %}</small>
+  <div>
+    <h2><a href="{{ item.url }}">{{ item.data.title }}</a></h2>
+    {%- if item.data.summary %}
+    <p>{{ item.data.summary }}</p>
+    {%- endif %}
+  </div>
+</article>
+{%- endif %}
+{%- endif %}
+{%- endfor %}

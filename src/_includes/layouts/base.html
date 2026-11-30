@@ -149,8 +149,8 @@
     {%- endif %}
 
     <!-- Theme color -->
-    <meta name="theme-color" content="#eff1f5" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1e1e2e" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
 
     <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
@@ -162,42 +162,20 @@
     <link rel="alternate" type="application/atom+xml" href="{{ site.url }}{{ site.feeds.all }}" />
     <link rel="alternate" type="application/atom+xml" href="{{ site.url }}{{ site.feeds.blogposts }}" />
     <link rel="alternate" type="application/atom+xml" href="{{ site.url }}{{ site.feeds.weeknotes }}" />
+    <link rel="alternate" type="application/atom+xml" href="{{ site.url }}{{ site.feeds.notes }}" />
 
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t && /^(?:{% for theme in themes %}{{ theme.id }}{% if not loop.last %}|{% endif %}{% endfor %})$/.test(t)) {
-            document.documentElement.setAttribute('data-theme', t);
-          }
-        } catch (e) {}
-      })();
-    </script>
-    <script defer src="{{ '/scripts/theme.js' | cacheBust }}"></script>
-
-    <!-- Stylesheets -->
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="{{ '/css/base.css' | cacheBust }}" />
-    <link rel="stylesheet" href="{{ '/css/syntax.css' | cacheBust }}" />
-
-    <!-- Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 
   </head>
 
   <body>
-    <div class="wrap">
-      {% include "partials/nav.html" %}
+    {% include "partials/header.html" %}
 
-      <main id="main-content">
-      {% if page.url == "/" %}
-      {% include "partials/header.html" %}
-      {% endif %}
-        {% block content %}{% endblock %}
-      </main>
+    <main id="main-content">
+      {% block content %}{% endblock %}
+    </main>
 
-      {% include "partials/footer.html" %}
-    </div>
+    {% include "partials/footer.html" %}
   </body>
 </html>

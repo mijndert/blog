@@ -1,117 +1,41 @@
 ---
 title: About
 layout: layouts/page.html
-summary: Lead platform engineer and AWS solutions architect with 17+ years of experience in cloud infrastructure, Terraform, and Kubernetes.
+summary: Platform engineer, indie app maker and runner from Zevenbergen. I like open tools, RSS and building small things that do one job well.
 permalink: /about/
 ---
 
-I'm a [lead platform engineer](https://www.linkedin.com/in/mijndertstuij/) and solutions architect with over 18 years of experience building highly scalable infrastructure on top of public cloud providers. My extensive knowledge and interest into development practices make me a valuable asset for teams comprising of infrastructure engineers, developers, database administrators, and product managers. I always try to bridge the gap between technical and business requirements to come up with the best solutions that meet the overall company and team goals.
+Hi, I'm Mijndert. I build cloud infrastructure for a living at [Otrium](https://www.otrium.com) and useful software in my spare time. 
 
-From a technical perspective, I always use the adage that if it's not in code, it might as well not exist. I love using Terraform to build out complex solutions using reusable modules that can transform any project into a well-managed Git repository where the code is clear enough to also act as the documentation.
+One of my goals for 2026 was to consume less and create more. This page tries to highlight just that: the apps and tools I've made, what I believe about software, and what I get up to while away from the keyboard.
 
-During my free time I still take a deep interest in technical topics ranging from DevOps to cloud, and from development to up and coming tech like Gen AI. Other than that, I'm an avid runner, love spending time with my family and I try to read as many books as I can.
+## Things I make
 
-## Experience
+Most of these started because I wanted the thing to exist for myself. All of these things are free, some even open source.
 
-**Otrium** - _Lead platform engineer_ (2023 - now)
+{% set projectItems = projects %}
+{% include 'partials/projects-list.html' %}
 
-As a Lead Platform Engineer I build upon the foundation of DevOps, with a strong focus on serving developers and stakeholders.
+## What I care about
 
-Key responsibilities:
+I like tools I can own. That means open source where possible, privacy by default, and self-hosting for learning new skills. This website is built with Eleventy and hosted on Cloudflare Pages. RSS is how I follow the news and what my friends are up to, which is why so many of my side projects end up being about feeds.
 
-- Infrastructure and cybersecurity: I oversee the design, implementation, and maintenance of our infrastructure, ensuring it is scalable, reliable, and secure.
-- Partner management: I manage relationships with key partners such as New Relic and AWS. This involves leveraging their technologies, and ensuring we maximize the benefits of these partnerships.
-- FinOps: optimizing costs, and ensuring we get the most value out of our investments. This includes monitoring usage, identifying cost-saving opportunities, and implementing best practices for financial management.
-- Coaching and people management: I am committed to the growth and development of my team. I provide coaching, mentorship, and support to help team members achieve their career goals and enhance their technical skills.
-- Stakeholder collaboration: I work closely with developers, product managers, and other stakeholders to understand their needs and provide solutions that enhance productivity and efficiency.
-- Automation and efficiency: I develop and implement automation tools and processes to streamline workflows and reduce manual intervention. This includes creating CI/CD pipelines, automated testing frameworks, standardized templates.
+I also think a useful tool shouldn't sit behind a paywall. When CalAction started getting real use, I removed the Pro upgrade and made the whole app free.
 
-In this role, I am dedicated to creating a collaborative and innovative environment where technology and people thrive together. My goal is to empower my team and stakeholders with the tools and knowledge they need to succeed.
+At work and at home I stick to one rule: if it's not in code, it might as well not exist. Infrastructure, configuration and documentation all belong in a Git repository, written clearly enough that the code explains itself.
 
-**inQdo Cloud** - _Senior AWS Solutions Architect_ (2015 - 2023)
+## Away from the keyboard
 
-At inQdo Cloud I was responsible for multiple clients as a Senior AWS Consultant. I've worked with many clients in many different verticals over the years; from retail to banks, and from industrial companies to web agencies. I've worked on projects that involved moving entire datacenters into AWS, but also on quite a few projects that involved optimizing existing AWS landscapes.
+I run three times a week, mostly to clear my head. I'm not a marathoner (yet?), but I've come to rely on the routine for my mental and physical health. When the roads are icy, I swap the run for the rowing machine or some heavy weights.
 
-My expertise lies with containers (ECS, EKS), CI/CD pipelines, infrastructure as code and highly scalable infrastructure.
+The rest of my free time goes to family, books and games. I play mostly single-player video games these days, spread across a Steam Deck, a Switch 2 and an Xbox Series X, and I have a weakness for incremental games I end up completing to 100%. Board games are for evenings with friends and family. I follow Formula 1, I'm slowly learning to cook properly on a Big Green Egg, and I carry a Sony RX100 IV around as much as I can to capture life.
 
-I love empowering developers so they can focus on what they do best: delivering great applications and features to customers.
+## Work
 
-**Nines** - _Linux hosting engineer_ (2014 - 2015)
+By day I'm Lead Platform Engineer at [Otrium](https://www.otrium.com), a fashion marketplace in Amsterdam. I look after our AWS and Kubernetes platform, security and cloud costs, and I coach and manage the engineers who keep it all running.
 
-My responsibilities at Nines included managing the virtual and dedicated servers that cover the hosting environment, as well as improving and setting up cloud hosting environments on Amazon Web Services. My main focus areas were engineering, pre-sales and consultancy.
+Before that I spent nearly eight years as an AWS consultant at inQdo Cloud, moving data centres into AWS and tidying up existing setups for clients ranging from banks to web agencies. All in, I've worked in infrastructure for over 18 years, starting as a sysadmin in 2008. The full history is on [LinkedIn](https://www.linkedin.com/in/mijndertstuij/).
 
-_Nines has been acquired by Sentia._
+## Elsewhere
 
-**We Are You** - _Systems administrator_ (2013 - 2014)
-
-Worked with clients like van der Valk, Amsterdam Light Festival, Kia and Landal. Administration of about 100 Windows desktop clients, Windows servers (2003/2008/2012) running ASP.NET and Linux (Debian/Ubuntu) servers for infrastructure tasks. Managed two major client migrations to We Are You's (previously: RedHotMinute) own VMware ESX platform.
-
-**Kaliber Interactive** - _Systems administrator_ (2008 - 2012)
-
-As a system administrator at an internet company like Kaliber Interactive (previously: Rhinofly), there was a lot I could improve.
-
-In short I managed the following things:
-
-- Greatly reduced the amount of servers by deploying VMware ESX and going virtual with just about every bit of software. This not only reduced our footprint, it also reduced hardware expenses and maintenance costs.
-- Introduced Cloud Hosting by using Amazon Web Services for highly scalable solutions. This reduced our maintenance costs even more and gave Rhinofly the ability to offer highly scalable solutions to it's costumers while being open about every step in the process.
-- Deployed a scalable environment using mostly open source software for the Dutch government. Using various firewall, load balancer and caching solutions I managed to greatly reduce the amount of downtime and make it easier for developers to push new releases.
-
-## Skills
-
-Some, but not nearly all of the skills I honed throughout my career.
-
-<div class="skill-item">
-  <span class="skill-name">Linux</span>
-  <div class="skill-bar">
-    <div class="skill-fill" style="width: 100%;"></div>
-  </div>
-</div>
-
-<div class="skill-item">
-  <span class="skill-name">Terraform</span>
-  <div class="skill-bar">
-    <div class="skill-fill" style="width: 100%;"></div>
-  </div>
-</div>
-
-<div class="skill-item">
-  <span class="skill-name">Windows</span>
-  <div class="skill-bar">
-    <div class="skill-fill" style="width: 70%;"></div>
-  </div>
-</div>
-
-<div class="skill-item">
-  <span class="skill-name">SRE</span>
-  <div class="skill-bar">
-    <div class="skill-fill" style="width: 100%;"></div>
-  </div>
-</div>
-
-<div class="skill-item">
-  <span class="skill-name">Kubernetes</span>
-  <div class="skill-bar">
-    <div class="skill-fill" style="width: 80%;"></div>
-  </div>
-</div>
-
-<div class="skill-item">
-  <span class="skill-name">AWS</span>
-  <div class="skill-bar">
-    <div class="skill-fill" style="width: 100%;"></div>
-  </div>
-</div>
-
-<div class="skill-item">
-  <span class="skill-name">Leadership</span>
-  <div class="skill-bar">
-    <div class="skill-fill" style="width: 90%;"></div>
-  </div>
-</div>
-
-## Interests
-
-- **Running** – I really enjoy the challenge of long-distance running. It helps me clear my mind and stay fit.
-- **Web development** – I have a strong interest in web development, particularly in building responsive and user-friendly applications.
-- **Board games** – I love to play board games with friends and family. It's a great way to socialize and unwind.
-- **Video games** – I enjoy playing video games on my myriad of consoles. Lately I've been enjoying more single-player focussed games.
+The best way to reach me is on [Mastodon](https://fosstodon.org/@mijndert). You can also find my code on [GitHub](https://github.com/mijndert), or follow this site via [RSS](/feeds/).

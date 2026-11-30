@@ -9,7 +9,8 @@
   "feeds": {
     "all": "/feed.xml",
     "blogposts": "/posts-feed.xml",
-    "weeknotes": "/weeknotes-feed.xml"
+    "weeknotes": "/weeknotes-feed.xml",
+    "notes": "/notes-feed.xml"
   },
   "author": {
     "name": "Mijndert Stuij",

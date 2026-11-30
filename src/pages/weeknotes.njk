@@ -1,8 +1,9 @@
 ---
 title: Week notes
-layout: layouts/page.html
+layout: layouts/feed.html
 summary: Weekly notes with short updates on work, running, side projects, and life.
 permalink: /weeknotes/
 ---
 
-{% include 'partials/weeknotes.html' %}
+{% set feedItems = collections.weeknotes | reverse %}
+{% include "partials/feed.html" %}

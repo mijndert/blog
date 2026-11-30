@@ -1,0 +1,8 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<article class="row note">
+  <small><time datetime="{{ page.date | dateToRfc3339 }}">{{ page.date | shortDate }}</time></small>
+  <div>{{ content | safe }}</div>
+</article>
+<p><a href="/notes/">All notes</a></p>
+{% endblock %}

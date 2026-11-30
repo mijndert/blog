@@ -1,0 +1,6 @@
+<nav class="tabs" aria-label="Feed">
+  <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Everything</a>
+  <a href="/notes/"{% if page.url == "/notes/" %} aria-current="page"{% endif %}>Notes <span>{{ collections.notes | length }}</span></a>
+  <a href="/blog/"{% if page.url == "/blog/" %} aria-current="page"{% endif %}>Blog <span>{{ collections.blogposts | length }}</span></a>
+  <a href="/weeknotes/"{% if page.url == "/weeknotes/" %} aria-current="page"{% endif %}>Weeknotes <span>{{ collections.weeknotes | length }}</span></a>
+</nav>

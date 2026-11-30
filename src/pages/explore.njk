@@ -5,11 +5,13 @@ layout: layouts/page.html
 permalink: /explore/
 ---
 
-{% for item in collections.page | sort(attribute="data.title") %}
-{% if item.url != "/explore/" %}
-<a href="{{ item.url }}">{{ item.data.title }}</a>
-<p class="muted">
-  {{ item.data.summary }}
-</p>
-{% endif %}
-{% endfor %}
+{%- for item in collections.page | sort(attribute="data.title") %}
+{%- if item.url != "/explore/" %}
+<article class="row">
+  <div>
+    <h2><a href="{{ item.url }}">{{ item.data.title }}</a></h2>
+    <p>{{ item.data.summary }}</p>
+  </div>
+</article>
+{%- endif %}
+{%- endfor %}

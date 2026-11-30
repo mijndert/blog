@@ -1,0 +1,7 @@
+{
+  "layout": "layouts/note.html",
+  "permalink": "/notes/{{ page.fileSlug }}/",
+  "eleventyComputed": {
+    "title": "Note from {{ page.date | postDate }}"
+  }
+}

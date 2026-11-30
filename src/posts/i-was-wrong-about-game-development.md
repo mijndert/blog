@@ -8,7 +8,11 @@ tags:
   - burst
 ---
 
-> **Update**: Since this post, I submitted a new version of Burst (1.2.2) which will go live soon. It removes the tip jar as it obviously gave off the wrong signal with the in-app purchase label in the App Store listing. This post also made it to [Hacker News](https://news.ycombinator.com/item?id=48805885)
+<aside>
+
+**Update**: Since this post, I submitted a new version of Burst (1.2.2) which will go live soon. It removes the tip jar as it obviously gave off the wrong signal with the in-app purchase label in the App Store listing. This post also made it to [Hacker News](https://news.ycombinator.com/item?id=48805885)
+
+</aside>
 
 A little over two weeks ago I released [Burst](https://burst.mijndertstuij.nl/) and since then I added in a ton of bug fixes, and a completely new Zen mode for people who want to play without sweating the leader boards. Zen mode was born from the realisation that I was wrong about game development.
 

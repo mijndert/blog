@@ -1,6 +1,9 @@
-{% from "partials/card-link.html" import cardLink %}
-<div class="projects-grid">
-  {%- for project in projectItems -%}
-  {{ cardLink(project.linkUrl, project.name, project.description, project.linkText) }}
-  {%- endfor -%}
-</div>
+{%- for project in projectItems %}
+<article class="row">
+  <small><a href="{{ project.linkUrl }}">{{ project.linkText }}</a></small>
+  <div>
+    <h2><a href="{{ project.linkUrl }}">{{ project.name }}</a></h2>
+    <p>{{ project.description }}</p>
+  </div>
+</article>
+{%- endfor %}
