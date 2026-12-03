@@ -131,7 +131,7 @@
         "name": "k9s",
         "url": "https://k9scli.io/",
         "detail": "",
-        "why": "The single best Kuberntes TUI. I always have several tabs open with this tool connected to my clusters."
+        "why": "The single best Kubernetes TUI. I always have several tabs open with this tool connected to my clusters."
       },
       {
         "name": "Orbstack",
