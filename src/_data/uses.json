@@ -128,6 +128,12 @@
         "why": "If it's not in code, it doesn't exist."
       },
       {
+        "name": "k9s",
+        "url": "https://k9scli.io/",
+        "detail": "",
+        "why": "The single best Kuberntes TUI. I always have several tabs open with this tool connected to my clusters."
+      },
+      {
         "name": "Orbstack",
         "url": "https://orbstack.dev/",
         "detail": "",
