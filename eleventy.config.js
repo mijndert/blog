@@ -43,6 +43,54 @@ function generateOgSvg(title) {
   </svg>`;
 }
 
+// Plain text of a note's Markdown body, for its share image
+function noteText(source) {
+  return source
+    .replace(/^---[\s\S]*?---/, '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, '')
+    .replace(/[*_`#>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Notes have no title, so their share image shows the note itself
+function generateNoteOgSvg(text, date) {
+  const maxLines = 6;
+  const words = text.split(' ');
+  const lines = [];
+  let currentLine = '';
+  for (const word of words) {
+    const testLine = currentLine ? `${currentLine} ${word}` : word;
+    if (testLine.length > 40 && currentLine) {
+      lines.push(currentLine);
+      currentLine = word;
+    } else {
+      currentLine = testLine;
+    }
+  }
+  if (currentLine) lines.push(currentLine);
+  if (lines.length > maxLines) {
+    lines.length = maxLines;
+    lines[maxLines - 1] = lines[maxLines - 1].replace(/[\s.,;:!?]*$/, '') + '…';
+  }
+  const lineHeight = 60;
+  const startY = 220;
+  const textLines = lines.map((line, i) =>
+    `<text x="80" y="${startY + i * lineHeight}" font-family="sans-serif" font-size="44" font-weight="600" fill="#1A1A1A">${escapeXml(line)}</text>`
+  ).join('\n    ');
+
+  return `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="630" fill="#F2F0EC"/>
+    <circle cx="104" cy="108" r="24" fill="#0B4DC7"/>
+    <text x="148" y="118" font-family="sans-serif" font-size="28" font-weight="500" fill="#696969">${escapeXml(date)}</text>
+    ${textLines}
+    <text x="80" y="568" font-family="sans-serif" font-size="28" font-weight="500" fill="#696969">mijndertstuij.nl</text>
+    <text x="1120" y="568" font-family="sans-serif" font-size="28" font-weight="500" fill="#696969" text-anchor="end">Mijndert Stuij</text>
+  </svg>`;
+}
+
 export default async function(eleventyConfig) {
 
   // Cache-busting filter: appends a content hash to asset URLs
@@ -205,6 +253,25 @@ export default async function(eleventyConfig) {
 		}
 	});
 
+  // JSON Feed for everything, same content as /feed.xml
+  eleventyConfig.addPlugin(feedPlugin, {
+    type: "json",
+    outputPath: "/feed.json",
+    collection: {
+      name: "stream"
+    },
+    metadata: {
+      language: "en",
+      title: "Mijndert Stuij",
+      subtitle: "Lead platform engineer. Runner. Minimalist.",
+      base: "https://mijndertstuij.nl",
+      author: {
+        name: "Mijndert Stuij",
+        email: "mijndert@mijndertstuij.nl",
+      }
+    }
+  });
+
   // RSS feed for week notes
   eleventyConfig.addPlugin(feedPlugin, {
     type: "atom",
@@ -292,6 +359,24 @@ export default async function(eleventyConfig) {
         const title = titleMatch ? titleMatch[1].trim().replace(/^["']|["']$/g, '') : slug;
         const svg = generateOgSvg(title);
         await sharp(Buffer.from(svg)).png().toFile(join(ogDir, `${slug}.png`));
+      }
+    }
+
+    // Notes: the image shows the note's text and date. They go in their own
+    // folder, named like the note's URL (the date prefix is dropped).
+    const notesDir = join(dir.input, 'notes');
+    if (existsSync(notesDir)) {
+      const noteOgDir = join(ogDir, 'notes');
+      mkdirSync(noteOgDir, { recursive: true });
+      for (const file of readdirSync(notesDir).filter(f => f.endsWith('.md'))) {
+        const slug = basename(file, '.md').replace(/^\d{4}-\d{2}-\d{2}-/, '');
+        const content = readFileSync(join(notesDir, file), 'utf-8');
+        const dateMatch = content.match(/^date:\s*(\d{4}-\d{2}-\d{2})/m) || file.match(/^(\d{4}-\d{2}-\d{2})/);
+        const date = dateMatch
+          ? new Date(`${dateMatch[1]}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+          : '';
+        const svg = generateNoteOgSvg(noteText(content), date);
+        await sharp(Buffer.from(svg)).png().toFile(join(noteOgDir, `${slug}.png`));
       }
     }
 

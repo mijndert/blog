@@ -8,6 +8,7 @@
   "sitemap": "/sitemap.xml",
   "feeds": {
     "all": "/feed.xml",
+    "json": "/feed.json",
     "blogposts": "/posts-feed.xml",
     "weeknotes": "/weeknotes-feed.xml",
     "notes": "/notes-feed.xml"
