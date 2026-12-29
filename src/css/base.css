@@ -82,16 +82,31 @@ header nav span { display: block; font-size: 0.8rem; font-weight: 400; color: #7
 .weeknote small { color: #a16207; }
 .tabs a[href="/weeknotes/"][aria-current] { border-color: #a16207; }
 .note small { color: #7c3aed; }
+.tabs a[href="/notes/"][aria-current] { border-color: #7c3aed; }
 
 /* The label under the date in the feed has a dot in its colour in front, like the one after the name */
 
 .row small span::before { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin-right: 0.45em; border-radius: 50%; background: currentColor; vertical-align: 0.1em; }
-.tabs a[href="/notes/"][aria-current] { border-color: #7c3aed; }
 
-/* Month headings in the homepage feed, with the number of entries beside them */
+/* The colour follows you in (experiment): on the page of a weeknote or a note, the dot after the name,
+   the link underlines, the selection and the aside border take that kind's colour instead of blue.
+   The body gets the class on-weeknote or on-note in layouts/base.html. To undo, remove the eight rules
+   below, the eight on-weeknote and on-note lines in the dark block, and the class on the body. */
 
-.month { margin: 2rem 0 0; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #70706b; }
-.month span { margin-left: 0.5rem; font-weight: 400; }
+.on-weeknote header > a::after, .on-weeknote header nav a:hover { color: #a16207; }
+.on-weeknote a:hover, .on-weeknote p a, .on-weeknote li a { text-decoration-color: #a16207; }
+.on-weeknote aside { border-color: #a16207; }
+.on-weeknote ::selection { background: #a16207; color: #fff; }
+.on-note header > a::after, .on-note header nav a:hover { color: #7c3aed; }
+.on-note a:hover, .on-note p a, .on-note li a { text-decoration-color: #7c3aed; }
+.on-note aside { border-color: #7c3aed; }
+.on-note ::selection { background: #7c3aed; color: #fff; }
+
+/* Period headings in the feed: months on the homepage, years on the other lists,
+   with the number of entries beside them */
+
+.period { margin: 2rem 0 0; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #70706b; }
+.period span { margin-left: 0.5rem; font-weight: 400; }
 
 /* Pages and posts */
 
@@ -158,7 +173,7 @@ footer a { color: #70706b; }
   header nav { background: #161615; }
   body, a { color: #ececea; }
   a { text-decoration-color: #55554f; }
-  header p, header h1, header nav span, .tabs a, .row time, .row p, .month, article h1 + p, blockquote, .muted, footer, footer a { color: #9a9a94; }
+  header p, header h1, header nav span, .tabs a, .row time, .row p, .period, article h1 + p, blockquote, .muted, footer, footer a { color: #9a9a94; }
   .tabs a[aria-current], .note p { color: #ececea; }
   a:hover, p a, li a { text-decoration-color: #7aa0ff; }
   header > a::after, header nav a:hover, header nav a[aria-current], .row small { color: #7aa0ff; }
@@ -167,6 +182,14 @@ footer a { color: #70706b; }
   .tabs a[href="/weeknotes/"][aria-current] { border-color: #f5c451; }
   .note small { color: #b79cff; }
   .tabs a[href="/notes/"][aria-current] { border-color: #b79cff; }
+  .on-weeknote header > a::after, .on-weeknote header nav a:hover { color: #f5c451; }
+  .on-weeknote a:hover, .on-weeknote p a, .on-weeknote li a { text-decoration-color: #f5c451; }
+  .on-weeknote aside { border-color: #f5c451; }
+  .on-weeknote ::selection { background: #f5c451; color: #161615; }
+  .on-note header > a::after, .on-note header nav a:hover { color: #b79cff; }
+  .on-note a:hover, .on-note p a, .on-note li a { text-decoration-color: #b79cff; }
+  .on-note aside { border-color: #b79cff; }
+  .on-note ::selection { background: #b79cff; color: #161615; }
   header nav, .tabs, .row, hr, th, td { border-color: #2e2e2c; }
   blockquote { border-color: #ececea; }
   pre, aside, :not(pre) > code { background: #1f1f1e; }

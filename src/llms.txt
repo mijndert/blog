@@ -42,6 +42,8 @@ Personal blog of Mijndert Stuij, a lead platform engineer at Otrium based in the
 
 ## Feeds
 
-- All posts: https://mijndertstuij.nl/feed.xml
+- Everything (blog posts, week notes and notes): https://mijndertstuij.nl/feed.xml
+- Everything, as JSON Feed: https://mijndertstuij.nl/feed.json
 - Blog posts only: https://mijndertstuij.nl/posts-feed.xml
 - Week notes only: https://mijndertstuij.nl/weeknotes-feed.xml
+- Notes only: https://mijndertstuij.nl/notes-feed.xml

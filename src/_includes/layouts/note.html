@@ -4,5 +4,5 @@
   <small><time datetime="{{ page.date | dateToRfc3339 }}">{{ page.date | shortDate }}</time></small>
   <div>{{ content | safe }}</div>
 </article>
-<p><a href="/notes/">All notes</a></p>
+<p class="muted"><a href="/notes/">All notes</a> · {% include "partials/reply.html" %}</p>
 {% endblock %}

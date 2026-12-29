@@ -6,4 +6,5 @@ permalink: /blog/
 ---
 
 {% set feedItems = collections.blogposts | reverse %}
+{% set feedPeriod = "year" %}
 {% include "partials/feed.html" %}

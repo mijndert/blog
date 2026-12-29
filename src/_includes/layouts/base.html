@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+{%- set kind = page.inputPath | kind %}
+{%- set isPost = kind == 'post' or kind == 'weeknote' %}
+{%- set ogImage = site.url + '/og/' + ('notes/' if kind == 'note' else '') + (page.fileSlug if kind != 'page' else 'default') + '.png' %}
 <html lang="en" dir="ltr">
   <head>
 
@@ -23,14 +26,9 @@
     <meta property="og:site_name" content="{{ site.title }}" />
     <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
     <meta property="og:type" content="{% if page.url == '/' %}website{% else %}article{% endif %}" />
-    {%- if 'src/posts/' in page.inputPath or 'src/weeknotes/' in page.inputPath %}
-    <meta property="og:image" content="{{ site.url }}/og/{{ page.fileSlug }}.png" />
-    <meta property="article:published_time" content="{{ date | isoDate }}" />
-    {%- elif 'src/notes/' in page.inputPath %}
-    <meta property="og:image" content="{{ site.url }}/og/notes/{{ page.fileSlug }}.png" />
+    <meta property="og:image" content="{{ ogImage }}" />
+    {%- if kind != 'page' %}
     <meta property="article:published_time" content="{{ page.date | isoDate }}" />
-    {%- else %}
-    <meta property="og:image" content="{{ site.url }}/og/default.png" />
     {%- endif %}
 
     <!-- Twitter Card -->
@@ -39,13 +37,7 @@
     {%- if summary %}
     <meta name="twitter:description" content="{{ summary | escape }}" />
     {%- endif %}
-    {%- if 'src/posts/' in page.inputPath or 'src/weeknotes/' in page.inputPath %}
-    <meta name="twitter:image" content="{{ site.url }}/og/{{ page.fileSlug }}.png" />
-    {%- elif 'src/notes/' in page.inputPath %}
-    <meta name="twitter:image" content="{{ site.url }}/og/notes/{{ page.fileSlug }}.png" />
-    {%- else %}
-    <meta name="twitter:image" content="{{ site.url }}/og/default.png" />
-    {%- endif %}
+    <meta name="twitter:image" content="{{ ogImage }}" />
 
     <!-- Structured data -->
     {%- if page.url == "/" %}
@@ -56,7 +48,7 @@
       "@id": "{{ site.url }}/#website",
       "name": {{ site.title | dump | safe }},
       "url": {{ site.url | dump | safe }},
-      "description": "Lead platform engineer. Avid runner. Side project enthusiast.",
+      "description": {{ site.subtitle | dump | safe }},
       "inLanguage": "en",
       "publisher": {
         "@id": "{{ site.url }}/#person"
@@ -125,7 +117,7 @@
       }
     }
     </script>
-    {%- elif 'src/posts/' in page.inputPath or 'src/weeknotes/' in page.inputPath %}
+    {%- elif isPost %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -145,7 +137,7 @@
       "dateModified": "{{ date | isoDate }}",
       "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
       "url": "{{ site.url }}{{ page.url }}",
-      "image": "{{ site.url }}/og/{{ page.fileSlug }}.png",
+      "image": "{{ ogImage }}",
       "isPartOf": {
         "@id": "{{ site.url }}/#website"
       }
@@ -175,7 +167,7 @@
 
   </head>
 
-  <body>
+  <body{% if kind == 'weeknote' or kind == 'note' %} class="on-{{ kind }}"{% endif %}>
     {% include "partials/header.html" %}
 
     <main id="main-content">

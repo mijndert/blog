@@ -1,0 +1,2 @@
+{#- A mailto link with the entry's title as the subject -#}
+<a href="mailto:{{ site.author.email }}?subject={{ ('Re: ' + title) | urlencode }}">Reply by email</a>

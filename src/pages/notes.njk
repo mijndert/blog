@@ -6,4 +6,5 @@ permalink: /notes/
 ---
 
 {% set feedItems = collections.notes | reverse %}
+{% set feedPeriod = "year" %}
 {% include "partials/feed.html" %}

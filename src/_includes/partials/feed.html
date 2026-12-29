@@ -1,19 +1,22 @@
 {#- Renders feedItems (newest first) as rows. Set feedLimit to cap the list.
-    Set feedMonths to a monthCounts object to put a heading above the first entry of each month. -#}
+    Set feedPeriod to "month" or "year" to put a heading above the first entry of each month or year,
+    with the number of entries beside it. A list that falls within one period gets no headings. -#}
+{%- set periodCounts = feedItems | periodCounts(feedPeriod) %}
 {%- for item in feedItems %}
 {%- if not feedLimit or loop.index0 < feedLimit %}
-{%- set month = item.date | monthKey %}
-{%- if feedMonths and (loop.first or month != (feedItems[loop.index0 - 1].date | monthKey)) %}
-<h2 class="month">{{ item.date | monthName }} <span>{{ feedMonths[month] }}</span></h2>
+{%- set period = item.date | periodKey(feedPeriod) %}
+{%- if feedPeriod and periodCounts | length > 1 and (loop.first or period != (feedItems[loop.index0 - 1].date | periodKey(feedPeriod))) %}
+<h2 class="period">{{ item.date | periodName(feedPeriod) }} <span>{{ periodCounts[period] }}</span></h2>
 {%- endif %}
-{%- if 'src/notes/' in item.inputPath %}
+{%- set kind = item.inputPath | kind %}
+{%- if kind == 'note' %}
 <article class="row note">
   <small><a href="{{ item.url }}"><time datetime="{{ item.date | dateToRfc3339 }}">{{ item.date | shortDate }}</time></a> <span>Note</span></small>
   <div>{{ item.content | safe }}</div>
 </article>
 {%- else %}
-<article class="row{% if 'src/weeknotes/' in item.inputPath %} weeknote{% endif %}">
-  <small><time datetime="{{ item.date | dateToRfc3339 }}">{{ item.date | shortDate }}</time> <span>{% if 'src/weeknotes/' in item.inputPath %}Weeknote{% else %}Post{% endif %}</span></small>
+<article class="row {{ kind }}">
+  <small><time datetime="{{ item.date | dateToRfc3339 }}">{{ item.date | shortDate }}</time> <span>{{ kind | capitalize }}</span></small>
   <div>
     <h2><a href="{{ item.url }}">{{ item.data.title }}</a></h2>
     {%- if item.data.summary %}

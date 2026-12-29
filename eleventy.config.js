@@ -9,11 +9,11 @@ function escapeXml(str) {
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 }
 
+// Breaks text into lines of at most maxCharsPerLine characters, on spaces
 function wrapText(text, maxCharsPerLine) {
-  const words = text.split(' ');
   const lines = [];
   let currentLine = '';
-  for (const word of words) {
+  for (const word of text.split(' ')) {
     const testLine = currentLine ? `${currentLine} ${word}` : word;
     if (testLine.length > maxCharsPerLine && currentLine) {
       lines.push(currentLine);
@@ -23,24 +23,42 @@ function wrapText(text, maxCharsPerLine) {
     }
   }
   if (currentLine) lines.push(currentLine);
-  return lines.slice(0, 3);
+  return lines;
 }
 
-function generateOgSvg(title) {
-  const lines = wrapText(title, 28);
-  const lineHeight = 76;
-  const startY = 240;
-  const titleLines = lines.map((line, i) =>
-    `<text x="80" y="${startY + i * lineHeight}" font-family="sans-serif" font-size="64" font-weight="800" fill="#1A1A1A">${escapeXml(line)}</text>`
-  ).join('\n    ');
+// The site's colour for each kind of entry, as in css/base.css
+const kindColors = { post: '#1f5aff', weeknote: '#a16207', note: '#7c3aed', page: '#1f5aff' };
 
+// The share image, in the site's colours: a dot in the colour of the entry's kind, the lines of text,
+// and the site and name along the bottom. A date, if given, goes beside the dot.
+function ogSvg(lines, { kind, fontSize, fontWeight, lineHeight, startY, date }) {
+  const small = 'font-family="sans-serif" font-size="28" font-weight="500" fill="#70706b"';
   return `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1200" height="630" fill="#F2F0EC"/>
-    <circle cx="104" cy="108" r="24" fill="#0B4DC7"/>
-    ${titleLines}
-    <text x="80" y="568" font-family="sans-serif" font-size="28" font-weight="500" fill="#696969">mijndertstuij.nl</text>
-    <text x="1120" y="568" font-family="sans-serif" font-size="28" font-weight="500" fill="#696969" text-anchor="end">Mijndert Stuij</text>
+    <rect width="1200" height="630" fill="#fbfbfa"/>
+    <circle cx="104" cy="108" r="24" fill="${kindColors[kind]}"/>
+    ${date ? `<text x="148" y="118" ${small}>${escapeXml(date)}</text>` : ''}
+    ${lines.map((line, i) =>
+      `<text x="80" y="${startY + i * lineHeight}" font-family="sans-serif" font-size="${fontSize}" font-weight="${fontWeight}" fill="#1a1a1a">${escapeXml(line)}</text>`
+    ).join('\n    ')}
+    <text x="80" y="568" ${small}>mijndertstuij.nl</text>
+    <text x="1120" y="568" ${small} text-anchor="end">Mijndert Stuij</text>
   </svg>`;
+}
+
+// Posts and weeknotes show their title, in at most three lines
+function generateOgSvg(title, kind) {
+  return ogSvg(wrapText(title, 28).slice(0, 3), { kind, fontSize: 64, fontWeight: 800, lineHeight: 76, startY: 240 });
+}
+
+// Notes have no title, so their share image shows the note itself, cut off after six lines
+function generateNoteOgSvg(text, date) {
+  const maxLines = 6;
+  const lines = wrapText(text, 40);
+  if (lines.length > maxLines) {
+    lines.length = maxLines;
+    lines[maxLines - 1] = lines[maxLines - 1].replace(/[\s.,;:!?]*$/, '') + '…';
+  }
+  return ogSvg(lines, { kind: 'note', fontSize: 44, fontWeight: 600, lineHeight: 60, startY: 220, date });
 }
 
 // Plain text of a note's Markdown body, for its share image
@@ -55,41 +73,47 @@ function noteText(source) {
     .trim();
 }
 
-// Notes have no title, so their share image shows the note itself
-function generateNoteOgSvg(text, date) {
-  const maxLines = 6;
-  const words = text.split(' ');
-  const lines = [];
-  let currentLine = '';
-  for (const word of words) {
-    const testLine = currentLine ? `${currentLine} ${word}` : word;
-    if (testLine.length > 40 && currentLine) {
-      lines.push(currentLine);
-      currentLine = word;
-    } else {
-      currentLine = testLine;
-    }
-  }
-  if (currentLine) lines.push(currentLine);
-  if (lines.length > maxLines) {
-    lines.length = maxLines;
-    lines[maxLines - 1] = lines[maxLines - 1].replace(/[\s.,;:!?]*$/, '') + '…';
-  }
-  const lineHeight = 60;
-  const startY = 220;
-  const textLines = lines.map((line, i) =>
-    `<text x="80" y="${startY + i * lineHeight}" font-family="sans-serif" font-size="44" font-weight="600" fill="#1A1A1A">${escapeXml(line)}</text>`
-  ).join('\n    ');
-
-  return `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1200" height="630" fill="#F2F0EC"/>
-    <circle cx="104" cy="108" r="24" fill="#0B4DC7"/>
-    <text x="148" y="118" font-family="sans-serif" font-size="28" font-weight="500" fill="#696969">${escapeXml(date)}</text>
-    ${textLines}
-    <text x="80" y="568" font-family="sans-serif" font-size="28" font-weight="500" fill="#696969">mijndertstuij.nl</text>
-    <text x="1120" y="568" font-family="sans-serif" font-size="28" font-weight="500" fill="#696969" text-anchor="end">Mijndert Stuij</text>
-  </svg>`;
+// What a source file is, from the folder it is in: "post", "weeknote", "note" or "page"
+function kind(inputPath) {
+  if (inputPath.includes('/weeknotes/')) return 'weeknote';
+  if (inputPath.includes('/notes/')) return 'note';
+  if (inputPath.includes('/posts/')) return 'post';
+  return 'page';
 }
+
+// The month ("2026-11") or year ("2026") a date falls in, from local date parts like the date filters below.
+// The feed's headings and the bar chart group entries by it.
+function periodKey(dateObj, period) {
+  const date = new Date(dateObj);
+  return period === 'year' ? `${date.getFullYear()}` : `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+}
+
+// Number of entries per month or year in a collection, keyed by periodKey
+function periodCounts(collection, period) {
+  const counts = {};
+  for (const item of collection) {
+    const key = periodKey(item.date, period);
+    counts[key] = (counts[key] || 0) + 1;
+  }
+  return counts;
+}
+
+const collections = {
+  posts: ["src/posts/*.md", "src/weeknotes/*.md"],                     // posts and weeknotes, for related posts
+  blogposts: "src/posts/*.md",                                         // posts without the weeknotes
+  weeknotes: "src/weeknotes/*.md",
+  notes: "src/notes/*.md",                                             // short notes: a thought, maybe a link, no title
+  stream: ["src/posts/*.md", "src/weeknotes/*.md", "src/notes/*.md"],  // everything, for the homepage and the main feeds
+};
+
+// type, output path, collection, title, subtitle
+const feeds = [
+  ["atom", "/feed.xml", "stream", "Mijndert Stuij", "Lead platform engineer. Runner. Minimalist."],
+  ["json", "/feed.json", "stream", "Mijndert Stuij", "Lead platform engineer. Runner. Minimalist."],
+  ["atom", "/weeknotes-feed.xml", "weeknotes", "Mijndert - Week Notes", "Weekly notes and updates"],
+  ["atom", "/notes-feed.xml", "notes", "Mijndert Stuij - Notes", "Short thoughts and links"],
+  ["atom", "/posts-feed.xml", "blogposts", "Mijndert Stuij - Blog posts", "Articles excluding week notes"],
+];
 
 export default async function(eleventyConfig) {
 
@@ -105,71 +129,29 @@ export default async function(eleventyConfig) {
     }
   });
 
-  // Add a filter to format dates
-  eleventyConfig.addFilter("postDate", dateObj => {
-    const date = new Date(dateObj);
-    return date.toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-  });
+  // Dates: "October 25, 2026" on a post, "Oct 25, 2026" in the left column of feed rows,
+  // "October 2026" or "2026" for the feed's headings, and ISO for structured data and OG tags
+  const formatDate = options => dateObj => new Date(dateObj).toLocaleDateString('en-US', options);
+  eleventyConfig.addFilter("postDate", formatDate({ year: 'numeric', month: 'long', day: 'numeric' }));
+  eleventyConfig.addFilter("shortDate", formatDate({ year: 'numeric', month: 'short', day: 'numeric' }));
+  eleventyConfig.addFilter("periodName", (dateObj, period) => formatDate(period === 'year' ? { year: 'numeric' } : { year: 'numeric', month: 'long' })(dateObj));
+  eleventyConfig.addFilter("isoDate", dateObj => new Date(dateObj).toISOString());
 
-  // Short ISO day (YYYY-MM-DD) for post lists. Uses the same local date
-  // parts as postDate so both filters always agree on the day.
-  eleventyConfig.addFilter("isoDay", dateObj => {
-    const date = new Date(dateObj);
-    const pad = n => String(n).padStart(2, '0');
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-  });
-
-  // Compact date for the left column of feed rows ("Oct 25, 2026")
-  eleventyConfig.addFilter("shortDate", dateObj => {
-    return new Date(dateObj).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric'
-    });
-  });
-
-  // Month helpers for the feed's month headings. They use local date parts, like the filters above.
-  const monthKey = dateObj => {
-    const date = new Date(dateObj);
-    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-  };
-
-  eleventyConfig.addFilter("monthKey", monthKey);
-
-  // "November 2026"
-  eleventyConfig.addFilter("monthName", dateObj => {
-    return new Date(dateObj).toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
-  });
-
-  // Number of entries per month in a collection, keyed by monthKey ("2026-11")
-  eleventyConfig.addFilter("monthCounts", collection => {
-    const counts = {};
-    for (const item of collection) {
-      const key = monthKey(item.date);
-      counts[key] = (counts[key] || 0) + 1;
-    }
-    return counts;
-  });
+  eleventyConfig.addFilter("kind", kind);
+  eleventyConfig.addFilter("periodKey", periodKey);
+  eleventyConfig.addFilter("periodCounts", periodCounts);
 
   // The last twelve months up to the month of the build, for the bar chart in the tabs.
   // Each bar's height is a percentage of the busiest month.
   eleventyConfig.addFilter("pulse", collection => {
-    const counts = {};
-    for (const item of collection) {
-      const key = monthKey(item.date);
-      counts[key] = (counts[key] || 0) + 1;
-    }
+    const counts = periodCounts(collection, 'month');
     const now = new Date();
     const months = [];
     for (let back = 11; back >= 0; back--) {
       const date = new Date(now.getFullYear(), now.getMonth() - back, 1);
       months.push({
         label: date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' }),
-        count: counts[monthKey(date)] || 0
+        count: counts[periodKey(date, 'month')] || 0
       });
     }
     const max = Math.max(1, ...months.map(m => m.count));
@@ -179,39 +161,9 @@ export default async function(eleventyConfig) {
     };
   });
 
-  // ISO date filter for structured data and OG tags
-  eleventyConfig.addFilter("isoDate", dateObj => {
-    return new Date(dateObj).toISOString();
-  });
-
-	// Create a collection for all posts
-	eleventyConfig.addCollection("posts", (collectionApi) => {
-		return collectionApi.getFilteredByGlob(["src/posts/*.md", "src/weeknotes/*.md"])
-	});
-
-  // Short notes: a thought, maybe a link, no title
-  eleventyConfig.addCollection("notes", (collectionApi) => {
-    return collectionApi.getFilteredByGlob("src/notes/*.md")
-  });
-
-  // Everything in one dated stream for the homepage and the main feed
-  eleventyConfig.addCollection("stream", (collectionApi) => {
-    return collectionApi.getFilteredByGlob(["src/posts/*.md", "src/weeknotes/*.md", "src/notes/*.md"])
-  });
-
-  // Create a week notes collection
-  eleventyConfig.addCollection("weeknotes", (collectionApi) => {
-    return collectionApi.getFilteredByGlob("src/weeknotes/*.md")
-  });
-
-  // Create a collection for all posts except week notes
-  eleventyConfig.addCollection("blogposts", (collectionApi) => {
-    return collectionApi.getFilteredByGlob("src/posts/*.md")
-  });
-
-	eleventyConfig.addFilter("filterByTag", (posts, tag) => {
-		return posts.filter(post => post.data.tags && post.data.tags.includes(tag));
-	});
+  for (const [name, glob] of Object.entries(collections)) {
+    eleventyConfig.addCollection(name, collectionApi => collectionApi.getFilteredByGlob(glob));
+  }
 
   // Related posts filter: finds posts sharing the most tags with the current post
   eleventyConfig.addFilter("relatedPosts", (pageUrl, tags, collection) => {
@@ -234,155 +186,67 @@ export default async function(eleventyConfig) {
   // Embeds plugin
   eleventyConfig.addPlugin(embeds);
 
-  // RSS feed for all posts
-  eleventyConfig.addPlugin(feedPlugin, {
-		type: "atom",
-		outputPath: "/feed.xml",
-		collection: {
-			name: "stream"
-		},
-		metadata: {
-			language: "en",
-			title: "Mijndert Stuij",
-			subtitle: "Lead platform engineer. Runner. Minimalist.",
-			base: "https://mijndertstuij.nl",
-			author: {
-				name: "Mijndert Stuij",
-				email: "mijndert@mijndertstuij.nl",
-			}
-		}
-	});
-
-  // JSON Feed for everything, same content as /feed.xml
-  eleventyConfig.addPlugin(feedPlugin, {
-    type: "json",
-    outputPath: "/feed.json",
-    collection: {
-      name: "stream"
-    },
-    metadata: {
-      language: "en",
-      title: "Mijndert Stuij",
-      subtitle: "Lead platform engineer. Runner. Minimalist.",
-      base: "https://mijndertstuij.nl",
-      author: {
-        name: "Mijndert Stuij",
-        email: "mijndert@mijndertstuij.nl",
+  for (const [type, outputPath, name, title, subtitle] of feeds) {
+    eleventyConfig.addPlugin(feedPlugin, {
+      type,
+      outputPath,
+      collection: { name },
+      metadata: {
+        language: "en",
+        title,
+        subtitle,
+        base: "https://mijndertstuij.nl",
+        author: {
+          name: "Mijndert Stuij",
+          email: "mijndert@mijndertstuij.nl",
+        }
       }
-    }
-  });
-
-  // RSS feed for week notes
-  eleventyConfig.addPlugin(feedPlugin, {
-    type: "atom",
-    outputPath: "/weeknotes-feed.xml",
-    collection: {
-      name: "weeknotes"
-    },
-    metadata: {
-      language: "en",
-      title: "Mijndert - Week Notes",
-      subtitle: "Weekly notes and updates",
-      base: "https://mijndertstuij.nl",
-      author: {
-        name: "Mijndert Stuij",
-        email: "mijndert@mijndertstuij.nl",
-      }
-    }
-  });
-
-  // RSS feed for notes
-  eleventyConfig.addPlugin(feedPlugin, {
-    type: "atom",
-    outputPath: "/notes-feed.xml",
-    collection: {
-      name: "notes"
-    },
-    metadata: {
-      language: "en",
-      title: "Mijndert Stuij - Notes",
-      subtitle: "Short thoughts and links",
-      base: "https://mijndertstuij.nl",
-      author: {
-        name: "Mijndert Stuij",
-        email: "mijndert@mijndertstuij.nl",
-      }
-    }
-  });
-
-  // RSS feed for all posts excluding week notes
-  eleventyConfig.addPlugin(feedPlugin, {
-    type: "atom",
-    outputPath: "/posts-feed.xml",
-    collection: {
-      name: "blogposts"
-    },
-    metadata: {
-      language: "en",
-      title: "Mijndert Stuij - Blog posts",
-      subtitle: "Articles excluding week notes",
-      base: "https://mijndertstuij.nl",
-      author: {
-        name: "Mijndert Stuij",
-        email: "mijndert@mijndertstuij.nl",
-      }
-    }
-  });
+    });
+  }
 
   // Image transformation
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
-		extensions: "html",
-		widths: [800, 500, 300],
-		defaultAttributes: {
-			sizes: "90vw",
-			loading: "lazy",
-			decoding: "async",
-		},
-	});
+    extensions: "html",
+    widths: [800, 500, 300],
+    defaultAttributes: {
+      sizes: "90vw",
+      loading: "lazy",
+      decoding: "async",
+    },
+  });
 
   // Generate OG images after build
   eleventyConfig.on('eleventy.after', async ({ dir }) => {
     const sharp = (await import('sharp')).default;
-    const ogDir = join(dir.output, 'og');
-    if (!existsSync(ogDir)) {
-      mkdirSync(ogDir, { recursive: true });
-    }
+    const writePng = (svg, ...path) => sharp(Buffer.from(svg)).png().toFile(join(dir.output, 'og', ...path));
+    const markdownFiles = folder => {
+      const path = join(dir.input, folder);
+      return existsSync(path) ? readdirSync(path).filter(f => f.endsWith('.md')).map(f => [f, readFileSync(join(path, f), 'utf-8')]) : [];
+    };
+    mkdirSync(join(dir.output, 'og', 'notes'), { recursive: true });
 
-    const contentDirs = [join(dir.input, 'posts'), join(dir.input, 'weeknotes')];
-    for (const contentDir of contentDirs) {
-      if (!existsSync(contentDir)) continue;
-      const files = readdirSync(contentDir).filter(f => f.endsWith('.md'));
-      for (const file of files) {
+    for (const folder of ['posts', 'weeknotes']) {
+      for (const [file, content] of markdownFiles(folder)) {
         const slug = basename(file, '.md');
-        const content = readFileSync(join(contentDir, file), 'utf-8');
         const titleMatch = content.match(/^title:\s*(.+)$/m);
         const title = titleMatch ? titleMatch[1].trim().replace(/^["']|["']$/g, '') : slug;
-        const svg = generateOgSvg(title);
-        await sharp(Buffer.from(svg)).png().toFile(join(ogDir, `${slug}.png`));
+        await writePng(generateOgSvg(title, kind(`/${folder}/`)), `${slug}.png`);
       }
     }
 
     // Notes: the image shows the note's text and date. They go in their own
     // folder, named like the note's URL (the date prefix is dropped).
-    const notesDir = join(dir.input, 'notes');
-    if (existsSync(notesDir)) {
-      const noteOgDir = join(ogDir, 'notes');
-      mkdirSync(noteOgDir, { recursive: true });
-      for (const file of readdirSync(notesDir).filter(f => f.endsWith('.md'))) {
-        const slug = basename(file, '.md').replace(/^\d{4}-\d{2}-\d{2}-/, '');
-        const content = readFileSync(join(notesDir, file), 'utf-8');
-        const dateMatch = content.match(/^date:\s*(\d{4}-\d{2}-\d{2})/m) || file.match(/^(\d{4}-\d{2}-\d{2})/);
-        const date = dateMatch
-          ? new Date(`${dateMatch[1]}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
-          : '';
-        const svg = generateNoteOgSvg(noteText(content), date);
-        await sharp(Buffer.from(svg)).png().toFile(join(noteOgDir, `${slug}.png`));
-      }
+    for (const [file, content] of markdownFiles('notes')) {
+      const slug = basename(file, '.md').replace(/^\d{4}-\d{2}-\d{2}-/, '');
+      const dateMatch = content.match(/^date:\s*(\d{4}-\d{2}-\d{2})/m) || file.match(/^(\d{4}-\d{2}-\d{2})/);
+      const date = dateMatch
+        ? new Date(`${dateMatch[1]}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+        : '';
+      await writePng(generateNoteOgSvg(noteText(content), date), 'notes', `${slug}.png`);
     }
 
     // Default OG image for non-post pages
-    const defaultSvg = generateOgSvg('Mijndert Stuij');
-    await sharp(Buffer.from(defaultSvg)).png().toFile(join(ogDir, 'default.png'));
+    await writePng(generateOgSvg('Mijndert Stuij', 'page'), 'default.png');
   });
 
   // Copy assets
