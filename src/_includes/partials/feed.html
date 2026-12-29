@@ -8,12 +8,12 @@
 {%- endif %}
 {%- if 'src/notes/' in item.inputPath %}
 <article class="row note">
-  <small><a href="{{ item.url }}"><time datetime="{{ item.date | dateToRfc3339 }}">{{ item.date | shortDate }}</time></a></small>
+  <small><a href="{{ item.url }}"><time datetime="{{ item.date | dateToRfc3339 }}">{{ item.date | shortDate }}</time></a> <span>Note</span></small>
   <div>{{ item.content | safe }}</div>
 </article>
 {%- else %}
-<article class="row">
-  <small><time datetime="{{ item.date | dateToRfc3339 }}">{{ item.date | shortDate }}</time> {% if 'src/weeknotes/' in item.inputPath %}Weeknote{% else %}Post{% endif %}</small>
+<article class="row{% if 'src/weeknotes/' in item.inputPath %} weeknote{% endif %}">
+  <small><time datetime="{{ item.date | dateToRfc3339 }}">{{ item.date | shortDate }}</time> <span>{% if 'src/weeknotes/' in item.inputPath %}Weeknote{% else %}Post{% endif %}</span></small>
   <div>
     <h2><a href="{{ item.url }}">{{ item.data.title }}</a></h2>
     {%- if item.data.summary %}

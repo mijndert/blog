@@ -1,6 +1,6 @@
 /* mijndertstuij.nl
    One file, no variables. The colours used throughout:
-   #fbfbfa page   #1a1a1a text   #70706b grey text   #e4e4e0 hairlines   #1f5aff blue accent */
+   #fbfbfa page   #1a1a1a text   #70706b grey text   #e4e4e0 hairlines   #1f5aff blue accent   #a16207 ochre for weeknotes   #7c3aed violet for notes */
 
 html { background: #fbfbfa; }
 
@@ -75,6 +75,19 @@ header nav span { display: block; font-size: 0.8rem; font-weight: 400; color: #7
 .note p { font-size: 1.1rem; line-height: 1.5; color: #1a1a1a; }
 .note p + p { margin-top: 0.75rem; }
 
+/* Splash of colour (experiment): each kind of entry has its own colour, on the label in the feed and under
+   its tab. Posts are blue, weeknotes ochre, notes violet. To undo, remove the four rules below, the four
+   ochre and violet lines in the dark block, and the word Note after the date in partials/feed.html. */
+
+.weeknote small { color: #a16207; }
+.tabs a[href="/weeknotes/"][aria-current] { border-color: #a16207; }
+.note small { color: #7c3aed; }
+
+/* The label under the date in the feed has a dot in its colour in front, like the one after the name */
+
+.row small span::before { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin-right: 0.45em; border-radius: 50%; background: currentColor; vertical-align: 0.1em; }
+.tabs a[href="/notes/"][aria-current] { border-color: #7c3aed; }
+
 /* Month headings in the homepage feed, with the number of entries beside them */
 
 .month { margin: 2rem 0 0; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #70706b; }
@@ -131,7 +144,7 @@ footer a { color: #70706b; }
 }
 
 /* Dark mode: follows the device setting. Same rules, five colours swapped:
-   #161615 page   #ececea text   #9a9a94 grey text   #2e2e2c hairlines   #7aa0ff blue accent */
+   #161615 page   #ececea text   #9a9a94 grey text   #2e2e2c hairlines   #7aa0ff blue accent   #f5c451 ochre for weeknotes   #b79cff violet for notes */
 
 @media (prefers-color-scheme: dark) {
   html { background: #161615; color-scheme: dark; }
@@ -143,6 +156,10 @@ footer a { color: #70706b; }
   a:hover, p a, li a { text-decoration-color: #7aa0ff; }
   header > a::after, header nav a:hover, header nav a[aria-current], .row small { color: #7aa0ff; }
   .tabs a[aria-current], aside { border-color: #7aa0ff; }
+  .weeknote small { color: #f5c451; }
+  .tabs a[href="/weeknotes/"][aria-current] { border-color: #f5c451; }
+  .note small { color: #b79cff; }
+  .tabs a[href="/notes/"][aria-current] { border-color: #b79cff; }
   header nav, .tabs, .row, hr, th, td { border-color: #2e2e2c; }
   blockquote { border-color: #ececea; }
   pre, aside, :not(pre) > code { background: #1f1f1e; }
